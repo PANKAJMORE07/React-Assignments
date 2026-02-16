@@ -45,10 +45,21 @@ export const RecipeProvider = ({ children }) => {
 
   const addRecipe = async (newRecipe) => {
     try {
-      const createdRecipe = await addRecipeAPI(newRecipe);
+      await addRecipeAPI(newRecipe);
 
-      console.log(createdRecipe);
-      setRecipes((prev) => [...prev, newRecipe]);
+      setRecipes((prev) => {
+        const maxId = prev.length > 0 ? Math.max(...prev.map((r) => r.id)) : 0;
+
+        const nextId = maxId + 1;
+
+        return [
+          ...prev,
+          {
+            ...newRecipe,
+            id: nextId,
+          },
+        ];
+      });
     } catch (err) {
       setError(err.message);
     }
@@ -56,8 +67,14 @@ export const RecipeProvider = ({ children }) => {
 
   const deleteRecipe = async (id) => {
     try {
-      await deleteRecipeAPI(id);
-      setRecipes((prev) => prev.filter((r) => r.id !== id));
+      const confirmDelete = window.confirm(
+        "Are you sure you want to delete this recipe?",
+      );
+
+      if (confirmDelete) {
+        await deleteRecipeAPI(id);
+        setRecipes((prev) => prev.filter((r) => r.id !== id));
+      }
     } catch (err) {
       setError(err.message);
     }

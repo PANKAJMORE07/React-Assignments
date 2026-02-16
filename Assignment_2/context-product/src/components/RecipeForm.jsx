@@ -22,6 +22,15 @@ function RecipeForm() {
     if (selectRecipe) {
       setFormData(selectRecipe);
     }
+    else {
+    setFormData({
+      name: "",
+      cuisine: "",
+      servings: "",
+      rating: "",
+    });
+
+  }
   }, [selectRecipe]);
 
   if (!selectRecipe && !isAdding) return null;
@@ -55,16 +64,6 @@ function RecipeForm() {
     <div className="card p-3 mb-3">
       <h5>{selectRecipe ? "Update Recipe" : "Add Recipe"}</h5>
 
-      {isAdding && !selectRecipe && (
-        <input
-          type="number"
-          className="form-control mb-2"
-          name="id"
-          placeholder="Enter ID"
-          value={formData.id}
-          onChange={handleChange}
-        />
-      )}
 
       <input
         className="form-control mb-2"
